@@ -16,10 +16,11 @@ form.addEventListener('input', () => {
 });
 
 form.addEventListener('submit', e => {
+  e.preventDefault();
   if (!formState.email || !formState.message) {
-    e.preventDefault();
     alert('Fill please all fields');
   } else {
+    console.log(formState);
     localStorage.removeItem(jsonKey);
     form.reset();
   }
